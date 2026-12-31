@@ -20,7 +20,7 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
   - **Royalty**: Fine and lavish survival meals satisfy noble title food requirements.
   - **Anomaly & Biotech**: Inherits `CompProperties_MetalhorrorInfectible` and `Meat_Twisted` filters cleanly; all recipes remain within Fabricor skill limits (`≤ 10`).
 - **Optional XML Extensions Support**: When [XML Extensions](https://steamcommunity.com/sharedfiles/filedetails/?id=2574315206) (`imranfish.xmlextensions`) is active, an in-game Mod Settings menu is loaded via `LoadFolders.xml` to toggle preservation overhead, smart food optimality, and trader stock, or adjust cooking skill requirements and market values (no hard dependency if XML Extensions is not installed).
-- **100% XML-Only Visuals**: Uses the vanilla survival meal sprite (`Things/Item/Meal/SurvivalPack`) with distinct XML `<color>` and `<uiIconColor>` tints—no custom textures or C# assemblies required.
+- **100% XML-Only Visuals**: Uses the vanilla survival meal sprite (`Things/Item/Meal/SurvivalPack`) with distinct XML color tints for both map graphics and UI icons—no custom textures or C# assemblies required.
 - **Research Prerequisite**: All survival meal recipes require the **Packaged Survival Meal** research project.
 
 ## Meal Matrix
@@ -37,7 +37,8 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
 
 ## Installation
 
-Copy the `About/`, `Compatibility/`, `Defs/`, `Patches/`, and `LoadFolders.xml` files (plus `LICENSE`/`README.md`, excluding `.git/`) into a `RimWorld/Mods/ExtraSurvivalMeals/` directory and enable **Extra Survival Meals** in the in-game Mod Manager.
+- **Steam Workshop (Recommended)**: Subscribe to [Extra Survival Meals on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867070863) and enable **Extra Survival Meals** in the in-game Mod Manager.
+- **Manual Installation**: Clone this repository directly into your `RimWorld/Mods/` directory (`git clone https://github.com/Null-Fault/ExtraSurvivalMeals.git`)—or download and extract the ZIP into `RimWorld/Mods/ExtraSurvivalMeals/`—and enable **Extra Survival Meals** in the in-game Mod Manager.
 
 ## License
 
