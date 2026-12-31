@@ -126,13 +126,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/displayPriority</xpath>
       <value>
-        <displayPriority>1400</displayPriority>
+        <displayPriority>2000</displayPriority>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
       <value>
-        <displayPriority>1400</displayPriority>
+        <displayPriority>2000</displayPriority>
       </value>
     </nomatch>
   </Operation>
@@ -227,13 +227,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/displayPriority</xpath>
       <value>
-        <displayPriority>1410</displayPriority>
+        <displayPriority>2001</displayPriority>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
       <value>
-        <displayPriority>1410</displayPriority>
+        <displayPriority>2001</displayPriority>
       </value>
     </nomatch>
   </Operation>
@@ -245,20 +245,16 @@
     <match Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[recipes/li="CookMealSurvival"]/recipes</xpath>
       <value>
-        <li>ESM_CookMealSurvivalSimple_Veg</li>
-        <li>ESM_CookMealSurvivalSimpleBulk_Veg</li>
-        <li>ESM_CookMealSurvivalSimple_Meat</li>
-        <li>ESM_CookMealSurvivalSimpleBulk_Meat</li>
         <li>ESM_CookMealSurvivalFine</li>
         <li>ESM_CookMealSurvivalFineBulk</li>
-        <li>ESM_CookMealSurvivalFine_Veg</li>
-        <li>ESM_CookMealSurvivalFineBulk_Veg</li>
-        <li>ESM_CookMealSurvivalFine_Meat</li>
-        <li>ESM_CookMealSurvivalFineBulk_Meat</li>
         <li>ESM_CookMealSurvivalLavish</li>
         <li>ESM_CookMealSurvivalLavishBulk</li>
+        <li>ESM_CookMealSurvivalFine_Veg</li>
+        <li>ESM_CookMealSurvivalFineBulk_Veg</li>
         <li>ESM_CookMealSurvivalLavish_Veg</li>
         <li>ESM_CookMealSurvivalLavishBulk_Veg</li>
+        <li>ESM_CookMealSurvivalFine_Meat</li>
+        <li>ESM_CookMealSurvivalFineBulk_Meat</li>
         <li>ESM_CookMealSurvivalLavish_Meat</li>
         <li>ESM_CookMealSurvivalLavishBulk_Meat</li>
       </value>

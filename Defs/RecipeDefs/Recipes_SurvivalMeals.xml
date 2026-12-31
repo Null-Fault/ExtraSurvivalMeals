@@ -13,16 +13,6 @@
     <researchPrerequisite>PackagedSurvivalMeal</researchPrerequisite>
   </RecipeDef>
 
-  <RecipeDef Name="ESM_CookMealSurvivalSimpleBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
-    <skillRequirements>
-      <Cooking>8</Cooking>
-    </skillRequirements>
-  </RecipeDef>
-
-  <RecipeDef Name="ESM_CookMealSurvivalSimpleBulkBase" ParentName="ESM_CookMealSurvivalSimpleBase" Abstract="True">
-    <workAmount>1440</workAmount>
-  </RecipeDef>
-
   <RecipeDef Name="ESM_CookMealSurvivalFineBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
     <skillRequirements>
       <Cooking>9</Cooking>
@@ -43,118 +33,7 @@
     <workAmount>3840</workAmount>
   </RecipeDef>
 
-  <!--=================================== Simple Survival Meal Recipes ==========================================-->
   <!-- Note: simple packaged survival meal x1 & x4 patch vanilla CookMealSurvival & CookMealSurvivalBulk in Patches/Patch_SurvivalMeals.xml -->
-
-  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBase">
-    <defName>ESM_CookMealSurvivalSimple_Veg</defName>
-    <label>cook vegetarian simple packaged survival meal</label>
-    <description>Prepare a straightforward packaged survival meal from plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
-    <jobString>Cooking vegetarian simple survival meal.</jobString>
-    <ingredients>
-      <li>
-        <filter>
-          <customSummary>vegetarian ingredients</customSummary>
-          <categories>
-            <li>PlantFoodRaw</li>
-            <li>AnimalProductRaw</li>
-          </categories>
-        </filter>
-        <count>0.60</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <disallowedCategories>
-        <li>MeatRaw</li>
-      </disallowedCategories>
-    </fixedIngredientFilter>
-    <products>
-      <ESM_MealSurvivalPackSimple_Veg>1</ESM_MealSurvivalPackSimple_Veg>
-    </products>
-    <displayPriority>1420</displayPriority>
-  </RecipeDef>
-
-  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBulkBase">
-    <defName>ESM_CookMealSurvivalSimpleBulk_Veg</defName>
-    <label>cook vegetarian simple packaged survival meal x4</label>
-    <description>Prepare 4 straightforward packaged survival meals from plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
-    <jobString>Cooking 4 vegetarian simple survival meals.</jobString>
-    <ingredients>
-      <li>
-        <filter>
-          <customSummary>vegetarian ingredients</customSummary>
-          <categories>
-            <li>PlantFoodRaw</li>
-            <li>AnimalProductRaw</li>
-          </categories>
-        </filter>
-        <count>2.40</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <disallowedCategories>
-        <li>MeatRaw</li>
-      </disallowedCategories>
-    </fixedIngredientFilter>
-    <products>
-      <ESM_MealSurvivalPackSimple_Veg>4</ESM_MealSurvivalPackSimple_Veg>
-    </products>
-    <displayPriority>1430</displayPriority>
-  </RecipeDef>
-
-  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBase">
-    <defName>ESM_CookMealSurvivalSimple_Meat</defName>
-    <label>cook carnivore simple packaged survival meal</label>
-    <description>Prepare a straightforward packaged survival meal from meat ingredients. Much of the ingredients are wasted in the preservation process.</description>
-    <jobString>Cooking carnivore simple survival meal.</jobString>
-    <ingredients>
-      <li>
-        <filter>
-          <categories>
-            <li>MeatRaw</li>
-          </categories>
-        </filter>
-        <count>0.60</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <disallowedCategories>
-        <li>PlantFoodRaw</li>
-        <li>AnimalProductRaw</li>
-      </disallowedCategories>
-    </fixedIngredientFilter>
-    <products>
-      <ESM_MealSurvivalPackSimple_Meat>1</ESM_MealSurvivalPackSimple_Meat>
-    </products>
-    <displayPriority>1440</displayPriority>
-  </RecipeDef>
-
-  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBulkBase">
-    <defName>ESM_CookMealSurvivalSimpleBulk_Meat</defName>
-    <label>cook carnivore simple packaged survival meal x4</label>
-    <description>Prepare 4 straightforward packaged survival meals from meat ingredients. Much of the ingredients are wasted in the preservation process.</description>
-    <jobString>Cooking 4 carnivore simple survival meals.</jobString>
-    <ingredients>
-      <li>
-        <filter>
-          <categories>
-            <li>MeatRaw</li>
-          </categories>
-        </filter>
-        <count>2.40</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <disallowedCategories>
-        <li>PlantFoodRaw</li>
-        <li>AnimalProductRaw</li>
-      </disallowedCategories>
-    </fixedIngredientFilter>
-    <products>
-      <ESM_MealSurvivalPackSimple_Meat>4</ESM_MealSurvivalPackSimple_Meat>
-    </products>
-    <displayPriority>1450</displayPriority>
-  </RecipeDef>
 
   <!--=================================== Fine Survival Meal Recipes ==========================================-->
 
@@ -186,7 +65,7 @@
     <products>
       <ESM_MealSurvivalPackFine>1</ESM_MealSurvivalPackFine>
     </products>
-    <displayPriority>1500</displayPriority>
+    <displayPriority>2002</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
@@ -217,7 +96,7 @@
     <products>
       <ESM_MealSurvivalPackFine>4</ESM_MealSurvivalPackFine>
     </products>
-    <displayPriority>1510</displayPriority>
+    <displayPriority>2003</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalFineBase">
@@ -245,7 +124,7 @@
     <products>
       <ESM_MealSurvivalPackFine_Veg>1</ESM_MealSurvivalPackFine_Veg>
     </products>
-    <displayPriority>1520</displayPriority>
+    <displayPriority>2006</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
@@ -273,7 +152,7 @@
     <products>
       <ESM_MealSurvivalPackFine_Veg>4</ESM_MealSurvivalPackFine_Veg>
     </products>
-    <displayPriority>1530</displayPriority>
+    <displayPriority>2007</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalFineBase">
@@ -300,7 +179,7 @@
     <products>
       <ESM_MealSurvivalPackFine_Meat>1</ESM_MealSurvivalPackFine_Meat>
     </products>
-    <displayPriority>1540</displayPriority>
+    <displayPriority>2010</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
@@ -327,7 +206,7 @@
     <products>
       <ESM_MealSurvivalPackFine_Meat>4</ESM_MealSurvivalPackFine_Meat>
     </products>
-    <displayPriority>1550</displayPriority>
+    <displayPriority>2011</displayPriority>
   </RecipeDef>
 
   <!--=================================== Lavish Survival Meal Recipes ==========================================-->
@@ -360,7 +239,7 @@
     <products>
       <ESM_MealSurvivalPackLavish>1</ESM_MealSurvivalPackLavish>
     </products>
-    <displayPriority>1600</displayPriority>
+    <displayPriority>2004</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
@@ -391,7 +270,7 @@
     <products>
       <ESM_MealSurvivalPackLavish>4</ESM_MealSurvivalPackLavish>
     </products>
-    <displayPriority>1610</displayPriority>
+    <displayPriority>2005</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalLavishBase">
@@ -419,7 +298,7 @@
     <products>
       <ESM_MealSurvivalPackLavish_Veg>1</ESM_MealSurvivalPackLavish_Veg>
     </products>
-    <displayPriority>1620</displayPriority>
+    <displayPriority>2008</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
@@ -447,7 +326,7 @@
     <products>
       <ESM_MealSurvivalPackLavish_Veg>4</ESM_MealSurvivalPackLavish_Veg>
     </products>
-    <displayPriority>1630</displayPriority>
+    <displayPriority>2009</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalLavishBase">
@@ -474,7 +353,7 @@
     <products>
       <ESM_MealSurvivalPackLavish_Meat>1</ESM_MealSurvivalPackLavish_Meat>
     </products>
-    <displayPriority>1640</displayPriority>
+    <displayPriority>2012</displayPriority>
   </RecipeDef>
 
   <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
@@ -501,7 +380,7 @@
     <products>
       <ESM_MealSurvivalPackLavish_Meat>4</ESM_MealSurvivalPackLavish_Meat>
     </products>
-    <displayPriority>1650</displayPriority>
+    <displayPriority>2013</displayPriority>
   </RecipeDef>
 
 </Defs>
