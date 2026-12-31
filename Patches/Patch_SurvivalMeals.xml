@@ -2,7 +2,7 @@
 <Patch>
 
   <!--=================================== Patch Vanilla MealSurvivalPack -> Simple Packaged Survival Meal ==========================================-->
-  <!-- Note: Preserves vanilla WorkToMake (450), MarketValue (24), preferability (MealSimple), and optimalityOffsetHumanlikes (-5). -->
+  <!-- Note: Applies preservation balance standard (WorkToMake 600, MarketValue 15) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
@@ -36,8 +36,40 @@
     </nomatch>
   </Operation>
 
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
+      <value>
+        <MarketValue>15</MarketValue>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
+      <value>
+        <MarketValue>15</MarketValue>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/WorkToMake</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/WorkToMake</xpath>
+      <value>
+        <WorkToMake>600</WorkToMake>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
+      <value>
+        <WorkToMake>600</WorkToMake>
+      </value>
+    </nomatch>
+  </Operation>
+
   <!--=================================== Patch Vanilla CookMealSurvival -> Simple Packaged Survival Meal x1 ==========================================-->
-  <!-- Note: Preserves vanilla Cooking 8 skill requirement and WorkToMake (450). -->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement; uses MealSurvivalPack WorkToMake (600). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/label</xpath>
@@ -138,7 +170,7 @@
   </Operation>
 
   <!--=================================== Patch Vanilla CookMealSurvivalBulk -> Simple Packaged Survival Meal x4 ==========================================-->
-  <!-- Note: Preserves vanilla Cooking 8 skill requirement and workAmount (1440). -->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement; sets workAmount to 2400 (0% bulk work discount, matching perishable bulk meals). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/label</xpath>
@@ -218,6 +250,22 @@
             <count>2.40</count>
           </li>
         </ingredients>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/workAmount</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/workAmount</xpath>
+      <value>
+        <workAmount>2400</workAmount>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <workAmount>2400</workAmount>
       </value>
     </nomatch>
   </Operation>

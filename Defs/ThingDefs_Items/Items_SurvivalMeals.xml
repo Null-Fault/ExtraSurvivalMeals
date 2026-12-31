@@ -21,8 +21,8 @@
 
   <ThingDef Name="ESM_MealSurvivalPackFineBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <statBases>
-      <MarketValue>28</MarketValue>
-      <WorkToMake>675</WorkToMake>
+      <MarketValue>20</MarketValue>
+      <WorkToMake>900</WorkToMake>
       <Nutrition>0.9</Nutrition>
     </statBases>
     <ingestible>
@@ -35,8 +35,8 @@
   <ThingDef Name="ESM_MealSurvivalPackLavishBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <description>A masterpiece of the culinary arts, this packaged meal nourishes the body, mind, and soul. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
     <statBases>
-      <MarketValue>50</MarketValue>
-      <WorkToMake>1200</WorkToMake>
+      <MarketValue>40</MarketValue>
+      <WorkToMake>1600</WorkToMake>
       <Nutrition>1.0</Nutrition>
     </statBases>
     <ingestible>

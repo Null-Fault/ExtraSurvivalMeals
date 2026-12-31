@@ -20,7 +20,7 @@
   </RecipeDef>
 
   <RecipeDef Name="ESM_CookMealSurvivalFineBulkBase" ParentName="ESM_CookMealSurvivalFineBase" Abstract="True">
-    <workAmount>2160</workAmount>
+    <workAmount>3600</workAmount>
   </RecipeDef>
 
   <RecipeDef Name="ESM_CookMealSurvivalLavishBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
@@ -30,7 +30,7 @@
   </RecipeDef>
 
   <RecipeDef Name="ESM_CookMealSurvivalLavishBulkBase" ParentName="ESM_CookMealSurvivalLavishBase" Abstract="True">
-    <workAmount>3840</workAmount>
+    <workAmount>6400</workAmount>
   </RecipeDef>
 
   <!-- Note: simple packaged survival meal x1 & x4 patch vanilla CookMealSurvival & CookMealSurvivalBulk in Patches/Patch_SurvivalMeals.xml -->

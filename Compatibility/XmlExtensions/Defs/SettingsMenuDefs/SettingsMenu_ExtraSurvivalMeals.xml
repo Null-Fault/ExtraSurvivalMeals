@@ -21,7 +21,7 @@
         <key>ESM_PreservationOverhead</key>
         <defaultValue>true</defaultValue>
         <label>Use vanilla-style preservation overhead</label>
-        <tooltip>When enabled, survival meals require +20% ingredients and +50% work (with a 20% bulk speed discount) compared to perishable meals. Disable for 1:1 perishable meal ingredient and work parity.</tooltip>
+        <tooltip>When enabled, survival meals require +20% ingredients and 2x work (with no bulk work discount, matching perishable bulk meals) compared to perishable meals. Disable for 1:1 perishable meal ingredient and work parity.</tooltip>
       </li>
 
       <li Class="XmlExtensions.Setting.Checkbox">
@@ -75,9 +75,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_SimpleMarketValue</key>
-        <defaultValue>24</defaultValue>
+        <defaultValue>15</defaultValue>
         <label>Simple survival meal market value: {key}</label>
-        <tooltip>Base silver value of simple packaged survival meals (vanilla default: 24).</tooltip>
+        <tooltip>Base silver value of simple packaged survival meals (default: 15; matches perishable simple meal).</tooltip>
         <min>10</min>
         <max>60</max>
         <decimals>0</decimals>
@@ -85,9 +85,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_FineMarketValue</key>
-        <defaultValue>28</defaultValue>
+        <defaultValue>20</defaultValue>
         <label>Fine survival meal market value: {key}</label>
-        <tooltip>Base silver value of fine packaged survival meals (default: 28).</tooltip>
+        <tooltip>Base silver value of fine packaged survival meals (default: 20; matches perishable fine meal).</tooltip>
         <min>15</min>
         <max>80</max>
         <decimals>0</decimals>
@@ -95,9 +95,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_LavishMarketValue</key>
-        <defaultValue>50</defaultValue>
+        <defaultValue>40</defaultValue>
         <label>Lavish survival meal market value: {key}</label>
-        <tooltip>Base silver value of lavish packaged survival meals (default: 50).</tooltip>
+        <tooltip>Base silver value of lavish packaged survival meals (default: 40; matches perishable lavish meal).</tooltip>
         <min>25</min>
         <max>120</max>
         <decimals>0</decimals>
