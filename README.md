@@ -9,7 +9,7 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
   - **+20% ingredient waste** across every tier compared to perishable meals (matching vanilla's `0.50 → 0.60` preservation ratio).
   - **2× cooking work** (`600 / 900 / 1600`), with **no bulk work discount** (`2400 / 3600 / 6400`, matching native perishable bulk meals so fresh colony meals remain half the labor).
   - **Cooking skill progression**: **8** (Simple, matching vanilla), **9** (Fine), and **10** (Lavish, compatible with Biotech Fabricor mechanoids).
-  - **Anti-Exploit Market Values (`15 / 20 / 40`)**: Anchored at `1.0×` perishable meal values—slightly above the raw ingredients going into each meal (`+7.5%` to `+13.6%` on primary recipes), keeping trade profit well below vanilla pemmican and survival packs without needing custom sell-price penalties.
+  - **Anti-Exploit Market Values (`14 / 19 / 38`)**: Set to the lowest integers above each tier's primary raw ingredient value (`13.2 / 18.6 / 37.2`, i.e., `+2.2%` to `+6.1%`), preventing commercial meal-farming without needing custom sell-price penalties.
   - **Smart Food Optimality (`-5 / -43 / -97`)**: Offset against Fine (`+5`) and Lavish (`+12`) mood bonuses so colonists prefer eating fresh colony meals at home while still prioritizing higher-tier survival meals on caravans.
 - **Vanilla & Mod Integration**:
   - Patches vanilla `MealSurvivalPack` (`CookMealSurvival` / `CookMealSurvivalBulk`) into the simple packaged survival meal so existing saves, starting scenarios, traders, and quests integrate seamlessly.
@@ -27,13 +27,13 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
 
 | Meal | DefName | Tier | Variant | Nutrition | Work (x1 / x4) | Skill | Ingredients (x1 / x4) | Mood | Market Value | Optimality Offset | Color Tint |
 |---|---|---|---|---:|---:|---:|---|---:|---:|---:|---|
-| Simple packaged survival meal | `MealSurvivalPack` *(patched)* | Simple | — | 0.9 | 600 / 2400 | 8 | 0.60 / 2.40 raw food | 0 | 15 | -5 | Vanilla tan |
-| Fine packaged survival meal | `ESM_MealSurvivalPackFine` | Fine | — | 0.9 | 900 / 3600 | 9 | 0.30+0.30 / 1.20+1.20 protein + plant | +5 | 20 | -43 | `(175, 140, 210)` warm taupe-brown |
-| Vegetarian fine packaged survival meal | `ESM_MealSurvivalPackFine_Veg` | Fine | Vegetarian | 0.9 | 900 / 3600 | 9 | 0.90 / 3.60 vegetarian ingredients | +5 | 20 | -43 | `(120, 255, 55)` bright lime green |
-| Carnivore fine packaged survival meal | `ESM_MealSurvivalPackFine_Meat` | Fine | Carnivore | 0.9 | 900 / 3600 | 9 | 0.90 / 3.60 meat | +5 | 20 | -43 | `(255, 75, 35)` bright scarlet red |
-| Lavish packaged survival meal | `ESM_MealSurvivalPackLavish` | Lavish | — | 1.0 | 1600 / 6400 | 10 | 0.60+0.60 / 2.40+2.40 protein + plant | +12 | 40 | -97 | `(255, 175, 10)` vivid amber-gold |
-| Vegetarian lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Veg` | Lavish | Vegetarian | 1.0 | 1600 / 6400 | 10 | 1.50 / 6.00 vegetarian ingredients | +12 | 40 | -97 | `(20, 140, 75)` deep forest green |
-| Carnivore lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Meat` | Lavish | Carnivore | 1.0 | 1600 / 6400 | 10 | 1.50 / 6.00 meat | +12 | 40 | -97 | `(150, 22, 10)` deep crimson |
+| Simple packaged survival meal | `MealSurvivalPack` *(patched)* | Simple | — | 0.9 | 600 / 2400 | 8 | 0.60 / 2.40 raw food | 0 | 14 | -5 | Vanilla tan |
+| Fine packaged survival meal | `ESM_MealSurvivalPackFine` | Fine | — | 0.9 | 900 / 3600 | 9 | 0.30+0.30 / 1.20+1.20 protein + plant | +5 | 19 | -43 | `(175, 140, 210)` warm taupe-brown |
+| Vegetarian fine packaged survival meal | `ESM_MealSurvivalPackFine_Veg` | Fine | Vegetarian | 0.9 | 900 / 3600 | 9 | 0.90 / 3.60 vegetarian ingredients | +5 | 19 | -43 | `(120, 255, 55)` bright lime green |
+| Carnivore fine packaged survival meal | `ESM_MealSurvivalPackFine_Meat` | Fine | Carnivore | 0.9 | 900 / 3600 | 9 | 0.90 / 3.60 meat | +5 | 19 | -43 | `(255, 75, 35)` bright scarlet red |
+| Lavish packaged survival meal | `ESM_MealSurvivalPackLavish` | Lavish | — | 1.0 | 1600 / 6400 | 10 | 0.60+0.60 / 2.40+2.40 protein + plant | +12 | 38 | -97 | `(255, 175, 10)` vivid amber-gold |
+| Vegetarian lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Veg` | Lavish | Vegetarian | 1.0 | 1600 / 6400 | 10 | 1.50 / 6.00 vegetarian ingredients | +12 | 38 | -97 | `(20, 140, 75)` deep forest green |
+| Carnivore lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Meat` | Lavish | Carnivore | 1.0 | 1600 / 6400 | 10 | 1.50 / 6.00 meat | +12 | 38 | -97 | `(150, 22, 10)` deep crimson |
 
 ## Installation
 

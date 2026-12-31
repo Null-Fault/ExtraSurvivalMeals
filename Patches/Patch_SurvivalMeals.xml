@@ -2,7 +2,7 @@
 <Patch>
 
   <!--=================================== Patch Vanilla MealSurvivalPack -> Simple Packaged Survival Meal ==========================================-->
-  <!-- Note: Applies preservation balance standard (WorkToMake 600, MarketValue 15) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
+  <!-- Note: Applies preservation balance standard (WorkToMake 600, MarketValue 14) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
@@ -41,13 +41,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
       <value>
-        <MarketValue>15</MarketValue>
+        <MarketValue>14</MarketValue>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
       <value>
-        <MarketValue>15</MarketValue>
+        <MarketValue>14</MarketValue>
       </value>
     </nomatch>
   </Operation>
