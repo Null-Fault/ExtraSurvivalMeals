@@ -3,6 +3,7 @@
   <name>Extra Survival Meals</name>
   <author>Null-Fault</author>
   <packageId>NullFault.ExtraSurvivalMeals</packageId>
+  <modVersion>1.0</modVersion>
   <url>https://github.com/Null-Fault/ExtraSurvivalMeals</url>
   <supportedVersions>
     <li>1.7</li>
