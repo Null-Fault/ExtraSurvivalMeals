@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Extra Survival Meals</name>
+  <author>Null-Fault</author>
+  <packageId>NullFault.ExtraSurvivalMeals</packageId>
+  <url>https://github.com/Null-Fault/ExtraSurvivalMeals</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+  </loadAfter>
+  <description>Expands packaged survival meals with simple, fine, and lavish tiers, including vegetarian and carnivore variants for each—balanced with vanilla-style preservation overhead so perishable colony meals stay relevant.
+
+Features:
+- 9 packaged survival meals: simple, fine, and lavish, plus vegetarian and carnivore variants for each
+- Vanilla-style preservation balance: +20% ingredient cost, +50% work time (with vanilla's 20% bulk speed discount), Cooking 8 / 9 / 10 skill requirements, balanced market values (24 / 28 / 50), and tuned food optimality so colonists prefer fresh colony meals before raiding survival stockpiles
+- Single (x1) and bulk (x4) recipes unlocked with Packaged Survival Meal research and automatically injected into all vanilla and modded stoves that support CookMealSurvival
+- Patches the vanilla packaged survival meal into the simple packaged survival meal for seamless compatibility with existing saves, starting scenarios, traders, and quests, and adds occasional Fine and Lavish survival meals to traders that stock packaged survival meals
+- 100% XML-only mod: uses vanilla survival meal sprites with distinct XML color tints for both map graphics and UI icons</description>
+</ModMetaData>

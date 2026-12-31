@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--=================================== Survival Meal Recipe Bases ==========================================-->
+  <!-- Note: Recipes are added to all stoves that support CookMealSurvival via Patches/Patch_SurvivalMeals.xml -->
+
+  <RecipeDef Name="ESM_CookMealSurvivalBase" ParentName="CookMealBase" Abstract="True">
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <researchPrerequisite>PackagedSurvivalMeal</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalSimpleBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
+    <skillRequirements>
+      <Cooking>8</Cooking>
+    </skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalSimpleBulkBase" ParentName="ESM_CookMealSurvivalSimpleBase" Abstract="True">
+    <workAmount>1440</workAmount>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalFineBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
+    <skillRequirements>
+      <Cooking>9</Cooking>
+    </skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalFineBulkBase" ParentName="ESM_CookMealSurvivalFineBase" Abstract="True">
+    <workAmount>2160</workAmount>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalLavishBase" ParentName="ESM_CookMealSurvivalBase" Abstract="True">
+    <skillRequirements>
+      <Cooking>10</Cooking>
+    </skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef Name="ESM_CookMealSurvivalLavishBulkBase" ParentName="ESM_CookMealSurvivalLavishBase" Abstract="True">
+    <workAmount>3840</workAmount>
+  </RecipeDef>
+
+  <!--=================================== Simple Survival Meal Recipes ==========================================-->
+  <!-- Note: simple packaged survival meal x1 & x4 patch vanilla CookMealSurvival & CookMealSurvivalBulk in Patches/Patch_SurvivalMeals.xml -->
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBase">
+    <defName>ESM_CookMealSurvivalSimple_Veg</defName>
+    <label>cook vegetarian simple packaged survival meal</label>
+    <description>Prepare a straightforward packaged survival meal from plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking vegetarian simple survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackSimple_Veg>1</ESM_MealSurvivalPackSimple_Veg>
+    </products>
+    <displayPriority>1420</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBulkBase">
+    <defName>ESM_CookMealSurvivalSimpleBulk_Veg</defName>
+    <label>cook vegetarian simple packaged survival meal x4</label>
+    <description>Prepare 4 straightforward packaged survival meals from plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking 4 vegetarian simple survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>2.40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackSimple_Veg>4</ESM_MealSurvivalPackSimple_Veg>
+    </products>
+    <displayPriority>1430</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBase">
+    <defName>ESM_CookMealSurvivalSimple_Meat</defName>
+    <label>cook carnivore simple packaged survival meal</label>
+    <description>Prepare a straightforward packaged survival meal from meat ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking carnivore simple survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>0.60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackSimple_Meat>1</ESM_MealSurvivalPackSimple_Meat>
+    </products>
+    <displayPriority>1440</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalSimpleBulkBase">
+    <defName>ESM_CookMealSurvivalSimpleBulk_Meat</defName>
+    <label>cook carnivore simple packaged survival meal x4</label>
+    <description>Prepare 4 straightforward packaged survival meals from meat ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking 4 carnivore simple survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>2.40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackSimple_Meat>4</ESM_MealSurvivalPackSimple_Meat>
+    </products>
+    <displayPriority>1450</displayPriority>
+  </RecipeDef>
+
+  <!--=================================== Fine Survival Meal Recipes ==========================================-->
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBase">
+    <defName>ESM_CookMealSurvivalFine</defName>
+    <label>cook fine packaged survival meal</label>
+    <description>Prepare a somewhat complex packaged survival meal from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking fine survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.30</count>
+      </li>
+    </ingredients>
+    <products>
+      <ESM_MealSurvivalPackFine>1</ESM_MealSurvivalPackFine>
+    </products>
+    <displayPriority>1500</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
+    <defName>ESM_CookMealSurvivalFineBulk</defName>
+    <label>cook fine packaged survival meal x4</label>
+    <description>Prepare 4 somewhat complex packaged survival meals from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process.</description>
+    <jobString>Cooking 4 fine survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>1.20</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>1.20</count>
+      </li>
+    </ingredients>
+    <products>
+      <ESM_MealSurvivalPackFine>4</ESM_MealSurvivalPackFine>
+    </products>
+    <displayPriority>1510</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBase">
+    <defName>ESM_CookMealSurvivalFine_Veg</defName>
+    <label>cook vegetarian fine packaged survival meal</label>
+    <description>Prepare a somewhat complex packaged survival meal from plant ingredients. Much of the ingredients are wasted in the preservation process. Producing varied flavors with plants alone introduces extra inefficiencies.</description>
+    <jobString>Cooking vegetarian fine survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.90</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackFine_Veg>1</ESM_MealSurvivalPackFine_Veg>
+    </products>
+    <displayPriority>1520</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
+    <defName>ESM_CookMealSurvivalFineBulk_Veg</defName>
+    <label>cook vegetarian fine packaged survival meal x4</label>
+    <description>Prepare 4 somewhat complex packaged survival meals from plant ingredients. Much of the ingredients are wasted in the preservation process. Producing varied flavors with plants alone introduces extra inefficiencies.</description>
+    <jobString>Cooking 4 vegetarian fine survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>3.60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackFine_Veg>4</ESM_MealSurvivalPackFine_Veg>
+    </products>
+    <displayPriority>1530</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBase">
+    <defName>ESM_CookMealSurvivalFine_Meat</defName>
+    <label>cook carnivore fine packaged survival meal</label>
+    <description>Prepare a somewhat complex packaged survival meal from meat ingredients. Much of the ingredients are wasted in the preservation process. Producing varied flavors with meat alone introduces extra inefficiencies.</description>
+    <jobString>Cooking carnivore fine survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>0.90</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackFine_Meat>1</ESM_MealSurvivalPackFine_Meat>
+    </products>
+    <displayPriority>1540</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalFineBulkBase">
+    <defName>ESM_CookMealSurvivalFineBulk_Meat</defName>
+    <label>cook carnivore fine packaged survival meal x4</label>
+    <description>Prepare 4 somewhat complex packaged survival meals from meat ingredients. Much of the ingredients are wasted in the preservation process. Producing varied flavors with meat alone introduces extra inefficiencies.</description>
+    <jobString>Cooking 4 carnivore fine survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>3.60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackFine_Meat>4</ESM_MealSurvivalPackFine_Meat>
+    </products>
+    <displayPriority>1550</displayPriority>
+  </RecipeDef>
+
+  <!--=================================== Lavish Survival Meal Recipes ==========================================-->
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBase">
+    <defName>ESM_CookMealSurvivalLavish</defName>
+    <label>cook lavish packaged survival meal</label>
+    <description>Prepare a very complex packaged survival meal from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience.</description>
+    <jobString>Cooking lavish survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.60</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.60</count>
+      </li>
+    </ingredients>
+    <products>
+      <ESM_MealSurvivalPackLavish>1</ESM_MealSurvivalPackLavish>
+    </products>
+    <displayPriority>1600</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
+    <defName>ESM_CookMealSurvivalLavishBulk</defName>
+    <label>cook lavish packaged survival meal x4</label>
+    <description>Prepare 4 very complex packaged survival meals from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience.</description>
+    <jobString>Cooking 4 lavish survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>protein</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>2.40</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>2.40</count>
+      </li>
+    </ingredients>
+    <products>
+      <ESM_MealSurvivalPackLavish>4</ESM_MealSurvivalPackLavish>
+    </products>
+    <displayPriority>1610</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBase">
+    <defName>ESM_CookMealSurvivalLavish_Veg</defName>
+    <label>cook vegetarian lavish packaged survival meal</label>
+    <description>Prepare a very complex packaged survival meal from plant ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience. Producing varied flavors with plants alone introduces extra inefficiencies.</description>
+    <jobString>Cooking vegetarian lavish survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>1.50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackLavish_Veg>1</ESM_MealSurvivalPackLavish_Veg>
+    </products>
+    <displayPriority>1620</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
+    <defName>ESM_CookMealSurvivalLavishBulk_Veg</defName>
+    <label>cook vegetarian lavish packaged survival meal x4</label>
+    <description>Prepare 4 very complex packaged survival meals from plant ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience. Producing varied flavors with plants alone introduces extra inefficiencies.</description>
+    <jobString>Cooking 4 vegetarian lavish survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>vegetarian ingredients</customSummary>
+          <categories>
+            <li>PlantFoodRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>6.00</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>MeatRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackLavish_Veg>4</ESM_MealSurvivalPackLavish_Veg>
+    </products>
+    <displayPriority>1630</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBase">
+    <defName>ESM_CookMealSurvivalLavish_Meat</defName>
+    <label>cook carnivore lavish packaged survival meal</label>
+    <description>Prepare a very complex packaged survival meal from meat ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience. Producing varied flavors with meat alone introduces extra inefficiencies.</description>
+    <jobString>Cooking carnivore lavish survival meal.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>1.50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackLavish_Meat>1</ESM_MealSurvivalPackLavish_Meat>
+    </products>
+    <displayPriority>1640</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="ESM_CookMealSurvivalLavishBulkBase">
+    <defName>ESM_CookMealSurvivalLavishBulk_Meat</defName>
+    <label>cook carnivore lavish packaged survival meal x4</label>
+    <description>Prepare 4 very complex packaged survival meals from meat ingredients. Much of the ingredients are wasted in the preservation process and in order to create the best eating experience. Producing varied flavors with meat alone introduces extra inefficiencies.</description>
+    <jobString>Cooking 4 carnivore lavish survival meals.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+        </filter>
+        <count>6.00</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <disallowedCategories>
+        <li>PlantFoodRaw</li>
+        <li>AnimalProductRaw</li>
+      </disallowedCategories>
+    </fixedIngredientFilter>
+    <products>
+      <ESM_MealSurvivalPackLavish_Meat>4</ESM_MealSurvivalPackLavish_Meat>
+    </products>
+    <displayPriority>1650</displayPriority>
+  </RecipeDef>
+
+</Defs>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--=================================== Patch Vanilla MealSurvivalPack -> Simple Packaged Survival Meal ==========================================-->
+  <!-- Note: Preserves vanilla WorkToMake (450), MarketValue (24), preferability (MealSimple), and optimalityOffsetHumanlikes (-5). -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
+      <value>
+        <label>simple packaged survival meal</label>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]</xpath>
+      <value>
+        <label>simple packaged survival meal</label>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/description</xpath>
+      <value>
+        <description>A simple packaged meal quickly cooked from one main ingredient, manufactured for use in survival situations. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]</xpath>
+      <value>
+        <description>A simple packaged meal quickly cooked from one main ingredient, manufactured for use in survival situations. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!--=================================== Patch Vanilla CookMealSurvival -> Simple Packaged Survival Meal x1 ==========================================-->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement and WorkToMake (450). -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/label</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/label</xpath>
+      <value>
+        <label>cook simple packaged survival meal</label>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+      <value>
+        <label>cook simple packaged survival meal</label>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/description</xpath>
+      <value>
+        <description>Prepare a straightforward packaged survival meal from one ingredient. Much of the ingredients are wasted in the preservation process.</description>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+      <value>
+        <description>Prepare a straightforward packaged survival meal from one ingredient. Much of the ingredients are wasted in the preservation process.</description>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/jobString</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/jobString</xpath>
+      <value>
+        <jobString>Cooking simple survival meal.</jobString>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+      <value>
+        <jobString>Cooking simple survival meal.</jobString>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/ingredients</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/ingredients</xpath>
+      <value>
+        <ingredients>
+          <li>
+            <filter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </filter>
+            <count>0.60</count>
+          </li>
+        </ingredients>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+      <value>
+        <ingredients>
+          <li>
+            <filter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </filter>
+            <count>0.60</count>
+          </li>
+        </ingredients>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/displayPriority</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/displayPriority</xpath>
+      <value>
+        <displayPriority>1400</displayPriority>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+      <value>
+        <displayPriority>1400</displayPriority>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!--=================================== Patch Vanilla CookMealSurvivalBulk -> Simple Packaged Survival Meal x4 ==========================================-->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement and workAmount (1440). -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/label</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/label</xpath>
+      <value>
+        <label>cook simple packaged survival meal x4</label>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <label>cook simple packaged survival meal x4</label>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/description</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/description</xpath>
+      <value>
+        <description>Prepare 4 straightforward packaged survival meals from one ingredient. Much of the ingredients are wasted in the preservation process.</description>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <description>Prepare 4 straightforward packaged survival meals from one ingredient. Much of the ingredients are wasted in the preservation process.</description>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/jobString</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/jobString</xpath>
+      <value>
+        <jobString>Cooking 4 simple survival meals.</jobString>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <jobString>Cooking 4 simple survival meals.</jobString>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/ingredients</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/ingredients</xpath>
+      <value>
+        <ingredients>
+          <li>
+            <filter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </filter>
+            <count>2.40</count>
+          </li>
+        </ingredients>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <ingredients>
+          <li>
+            <filter>
+              <categories>
+                <li>FoodRaw</li>
+              </categories>
+            </filter>
+            <count>2.40</count>
+          </li>
+        </ingredients>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/displayPriority</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/displayPriority</xpath>
+      <value>
+        <displayPriority>1410</displayPriority>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+      <value>
+        <displayPriority>1410</displayPriority>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!--=================================== Inject Recipes into All Stoves Supporting CookMealSurvival ==========================================-->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[recipes/li="CookMealSurvival"]/recipes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[recipes/li="CookMealSurvival"]/recipes</xpath>
+      <value>
+        <li>ESM_CookMealSurvivalSimple_Veg</li>
+        <li>ESM_CookMealSurvivalSimpleBulk_Veg</li>
+        <li>ESM_CookMealSurvivalSimple_Meat</li>
+        <li>ESM_CookMealSurvivalSimpleBulk_Meat</li>
+        <li>ESM_CookMealSurvivalFine</li>
+        <li>ESM_CookMealSurvivalFineBulk</li>
+        <li>ESM_CookMealSurvivalFine_Veg</li>
+        <li>ESM_CookMealSurvivalFineBulk_Veg</li>
+        <li>ESM_CookMealSurvivalFine_Meat</li>
+        <li>ESM_CookMealSurvivalFineBulk_Meat</li>
+        <li>ESM_CookMealSurvivalLavish</li>
+        <li>ESM_CookMealSurvivalLavishBulk</li>
+        <li>ESM_CookMealSurvivalLavish_Veg</li>
+        <li>ESM_CookMealSurvivalLavishBulk_Veg</li>
+        <li>ESM_CookMealSurvivalLavish_Meat</li>
+        <li>ESM_CookMealSurvivalLavishBulk_Meat</li>
+      </value>
+    </match>
+  </Operation>
+
+  <!--=================================== Add Fine & Lavish Survival Meals to Traders Stocking MealSurvivalPack ==========================================-->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef[stockGenerators/li[thingDef="MealSurvivalPack"]]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef[stockGenerators/li[thingDef="MealSurvivalPack"]]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>ESM_MealSurvivalPackFine</thingDef>
+          <countRange>-4~12</countRange>
+        </li>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>ESM_MealSurvivalPackLavish</thingDef>
+          <countRange>-8~6</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>
