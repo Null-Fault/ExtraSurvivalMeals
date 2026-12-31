@@ -55,9 +55,9 @@
     <label>fine packaged survival meal</label>
     <description>A complex packaged dish assembled with care from a variety of ingredients, manufactured for use in survival situations. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
     <graphicData>
-      <color>(30, 68, 255)</color>
+      <color>(175, 140, 210)</color>
     </graphicData>
-    <uiIconColor>(30, 68, 255)</uiIconColor>
+    <uiIconColor>(175, 140, 210)</uiIconColor>
     <comps>
       <li Class="CompProperties_Ingredients">
         <splitTransferableFoodKind>true</splitTransferableFoodKind>
@@ -85,9 +85,9 @@
     <label>carnivore fine packaged survival meal</label>
     <description>A complex packaged dish assembled with care from meat ingredients, manufactured for use in survival situations. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
     <graphicData>
-      <color>(255, 75, 55)</color>
+      <color>(255, 75, 35)</color>
     </graphicData>
-    <uiIconColor>(255, 75, 55)</uiIconColor>
+    <uiIconColor>(255, 75, 35)</uiIconColor>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>Meat</noIngredientsFoodKind>
@@ -101,9 +101,9 @@
     <defName>ESM_MealSurvivalPackLavish</defName>
     <label>lavish packaged survival meal</label>
     <graphicData>
-      <color>(255, 195, 15)</color>
+      <color>(255, 175, 10)</color>
     </graphicData>
-    <uiIconColor>(255, 195, 15)</uiIconColor>
+    <uiIconColor>(255, 175, 10)</uiIconColor>
     <comps>
       <li Class="CompProperties_Ingredients">
         <splitTransferableFoodKind>true</splitTransferableFoodKind>
@@ -129,9 +129,9 @@
     <defName>ESM_MealSurvivalPackLavish_Meat</defName>
     <label>carnivore lavish packaged survival meal</label>
     <graphicData>
-      <color>(145, 25, 60)</color>
+      <color>(150, 22, 10)</color>
     </graphicData>
-    <uiIconColor>(145, 25, 60)</uiIconColor>
+    <uiIconColor>(150, 22, 10)</uiIconColor>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>Meat</noIngredientsFoodKind>

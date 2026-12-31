@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <XmlExtensions.SettingsMenuDef>
+    <defName>ESM_SettingsMenu</defName>
+    <modId>NullFault.ExtraSurvivalMeals</modId>
+    <label>Extra Survival Meals</label>
+    <settings>
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Configure balance, skill requirements, market values, and trader integration for Extra Survival Meals. Restart RimWorld for changes to take effect.</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Balance</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Checkbox">
+        <key>ESM_PreservationOverhead</key>
+        <defaultValue>true</defaultValue>
+        <label>Use vanilla-style preservation overhead</label>
+        <tooltip>When enabled, survival meals require +20% ingredients and +50% work (with a 20% bulk speed discount) compared to perishable meals. Disable for 1:1 perishable meal ingredient and work parity.</tooltip>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Checkbox">
+        <key>ESM_SmartOptimality</key>
+        <defaultValue>true</defaultValue>
+        <label>Prefer fresh colony meals over survival meals</label>
+        <tooltip>When enabled, Fine (-43) and Lavish (-97) survival meals offset their mood bonus in food optimality so colonists eat fresh meals at home before raiding survival stockpiles. Disable to use vanilla's flat -5 optimality offset.</tooltip>
+      </li>
+
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Cooking Skill Requirements</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_SimpleCookingSkill</key>
+        <defaultValue>8</defaultValue>
+        <label>Simple survival meal cooking skill: {key}</label>
+        <tooltip>Minimum Cooking skill for simple packaged survival meals (vanilla default: 8).</tooltip>
+        <min>0</min>
+        <max>15</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_FineCookingSkill</key>
+        <defaultValue>9</defaultValue>
+        <label>Fine survival meal cooking skill: {key}</label>
+        <tooltip>Minimum Cooking skill for fine packaged survival meals (default: 9).</tooltip>
+        <min>0</min>
+        <max>15</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_LavishCookingSkill</key>
+        <defaultValue>10</defaultValue>
+        <label>Lavish survival meal cooking skill: {key}</label>
+        <tooltip>Minimum Cooking skill for lavish packaged survival meals (default: 10; 10 or below keeps Biotech Fabricors compatible).</tooltip>
+        <min>0</min>
+        <max>15</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Market Values</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_SimpleMarketValue</key>
+        <defaultValue>24</defaultValue>
+        <label>Simple survival meal market value: {key}</label>
+        <tooltip>Base silver value of simple packaged survival meals (vanilla default: 24).</tooltip>
+        <min>10</min>
+        <max>60</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_FineMarketValue</key>
+        <defaultValue>28</defaultValue>
+        <label>Fine survival meal market value: {key}</label>
+        <tooltip>Base silver value of fine packaged survival meals (default: 28).</tooltip>
+        <min>15</min>
+        <max>80</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_LavishMarketValue</key>
+        <defaultValue>50</defaultValue>
+        <label>Lavish survival meal market value: {key}</label>
+        <tooltip>Base silver value of lavish packaged survival meals (default: 50).</tooltip>
+        <min>25</min>
+        <max>120</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>World Integration</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Checkbox">
+        <key>ESM_TraderStock</key>
+        <defaultValue>true</defaultValue>
+        <label>Add Fine and Lavish survival meals to traders</label>
+        <tooltip>When enabled, traders that carry packaged survival meals occasionally stock small quantities of Fine and Lavish survival meals.</tooltip>
+      </li>
+
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.ResetSettings" />
+
+    </settings>
+  </XmlExtensions.SettingsMenuDef>
+
+</Defs>

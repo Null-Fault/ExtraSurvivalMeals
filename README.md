@@ -23,6 +23,7 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
   - **Ideology**: Vegetarian and carnivore survival meals set `noIngredientsFoodKind` (`NonMeat` / `Meat`) on `CompProperties_Ingredients`, matching vanilla vegetarian and carnivore meals.
   - **Royalty**: Fine and lavish survival meals satisfy noble title food requirements.
   - **Anomaly & Biotech**: Inherits `CompProperties_MetalhorrorInfectible` and `Meat_Twisted` filters cleanly; all recipes remain within Fabricor skill limits (`≤ 10`).
+- **Optional XML Extensions Support**: When [XML Extensions](https://steamcommunity.com/sharedfiles/filedetails/?id=2574315206) (`imranfish.xmlextensions`) is active, an in-game Mod Settings menu is loaded via `LoadFolders.xml` to toggle preservation overhead, smart food optimality, and trader stock, or adjust cooking skill requirements and market values (no hard dependency if XML Extensions is not installed).
 - **100% XML-Only Visuals**: Uses the vanilla survival meal sprite (`Things/Item/Meal/SurvivalPack`) with distinct XML `<color>` and `<uiIconColor>` tints—no custom textures or C# assemblies required.
 - **Research Prerequisite**: All survival meal recipes require the **Packaged Survival Meal** research project.
 
@@ -31,16 +32,16 @@ A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across **s
 | Meal | DefName | Tier | Variant | Nutrition | Work (x1 / x4) | Skill | Ingredients (x1 / x4) | Mood | Market Value | Optimality Offset | Color Tint |
 |---|---|---|---|---:|---:|---:|---|---:|---:|---:|---|
 | Simple packaged survival meal | `MealSurvivalPack` *(patched)* | Simple | — | 0.9 | 450 / 1440 | 8 | 0.60 / 2.40 raw food | 0 | 24 | -5 | Vanilla tan |
-| Fine packaged survival meal | `ESM_MealSurvivalPackFine` | Fine | — | 0.9 | 675 / 2160 | 9 | 0.30+0.30 / 1.20+1.20 protein + plant | +5 | 28 | -43 | `(30, 68, 255)` cobalt navy blue |
-| Vegetarian fine packaged survival meal | `ESM_MealSurvivalPackFine_Veg` | Fine | Vegetarian | 0.9 | 675 / 2160 | 9 | 0.90 / 3.60 vegetarian ingredients | +5 | 28 | -43 | `(120, 255, 55)` bright green |
-| Carnivore fine packaged survival meal | `ESM_MealSurvivalPackFine_Meat` | Fine | Carnivore | 0.9 | 675 / 2160 | 9 | 0.90 / 3.60 meat | +5 | 28 | -43 | `(255, 75, 55)` bright red |
-| Lavish packaged survival meal | `ESM_MealSurvivalPackLavish` | Lavish | — | 1.0 | 1200 / 3840 | 10 | 0.60+0.60 / 2.40+2.40 protein + plant | +12 | 50 | -97 | `(255, 195, 15)` rich gold |
+| Fine packaged survival meal | `ESM_MealSurvivalPackFine` | Fine | — | 0.9 | 675 / 2160 | 9 | 0.30+0.30 / 1.20+1.20 protein + plant | +5 | 28 | -43 | `(175, 140, 210)` warm taupe-brown |
+| Vegetarian fine packaged survival meal | `ESM_MealSurvivalPackFine_Veg` | Fine | Vegetarian | 0.9 | 675 / 2160 | 9 | 0.90 / 3.60 vegetarian ingredients | +5 | 28 | -43 | `(120, 255, 55)` bright lime green |
+| Carnivore fine packaged survival meal | `ESM_MealSurvivalPackFine_Meat` | Fine | Carnivore | 0.9 | 675 / 2160 | 9 | 0.90 / 3.60 meat | +5 | 28 | -43 | `(255, 75, 35)` bright scarlet red |
+| Lavish packaged survival meal | `ESM_MealSurvivalPackLavish` | Lavish | — | 1.0 | 1200 / 3840 | 10 | 0.60+0.60 / 2.40+2.40 protein + plant | +12 | 50 | -97 | `(255, 175, 10)` vivid amber-gold |
 | Vegetarian lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Veg` | Lavish | Vegetarian | 1.0 | 1200 / 3840 | 10 | 1.50 / 6.00 vegetarian ingredients | +12 | 50 | -97 | `(20, 140, 75)` deep forest green |
-| Carnivore lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Meat` | Lavish | Carnivore | 1.0 | 1200 / 3840 | 10 | 1.50 / 6.00 meat | +12 | 50 | -97 | `(145, 25, 60)` deep crimson |
+| Carnivore lavish packaged survival meal | `ESM_MealSurvivalPackLavish_Meat` | Lavish | Carnivore | 1.0 | 1200 / 3840 | 10 | 1.50 / 6.00 meat | +12 | 50 | -97 | `(150, 22, 10)` deep crimson |
 
 ## Installation
 
-Copy the `About/`, `Defs/`, and `Patches/` folders (plus `LICENSE`/`README.md`, excluding `.git/`) into a `RimWorld/Mods/ExtraSurvivalMeals/` directory and enable **Extra Survival Meals** in the in-game Mod Manager.
+Copy the `About/`, `Compatibility/`, `Defs/`, `Patches/`, and `LoadFolders.xml` files (plus `LICENSE`/`README.md`, excluding `.git/`) into a `RimWorld/Mods/ExtraSurvivalMeals/` directory and enable **Extra Survival Meals** in the in-game Mod Manager.
 
 ## License
 

@@ -9,6 +9,7 @@
   </supportedVersions>
   <loadAfter>
     <li>Ludeon.RimWorld</li>
+    <li>imranfish.xmlextensions</li>
   </loadAfter>
   <description>Expands packaged survival meals with simple, fine, and lavish tiers, including vegetarian and carnivore variants for fine and lavish meals—matching native meal structure with vanilla-style preservation overhead so perishable colony meals stay relevant.
 
@@ -17,5 +18,6 @@ Features:
 - Vanilla-style preservation balance: +20% ingredient cost, +50% work time (with vanilla's 20% bulk speed discount), Cooking 8 / 9 / 10 skill requirements, balanced market values (24 / 28 / 50), and tuned food optimality so colonists prefer fresh colony meals before raiding survival stockpiles
 - Single (x1) and bulk (x4) recipes unlocked with Packaged Survival Meal research and automatically injected into all vanilla and modded stoves that support CookMealSurvival
 - Patches the vanilla packaged survival meal into the simple packaged survival meal for seamless compatibility with existing saves, starting scenarios, traders, and quests, and adds occasional Fine and Lavish survival meals to traders that stock packaged survival meals
+- Optional XML Extensions support: adds an in-game Mod Settings menu to toggle preservation overhead, smart food optimality, trader stock, cooking skill requirements, and market values (no dependency required)
 - 100% XML-only mod: uses vanilla survival meal sprites with distinct XML color tints for both map graphics and UI icons</description>
 </ModMetaData>
