@@ -247,12 +247,12 @@
     </apply>
   </Operation>
 
-  <!--=================================== Market Value Sliders ==========================================-->
+  <!--=================================== Market Value & Trade Sliders ==========================================-->
 
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_SimpleMarketValue</key>
-    <defaultValue>14</defaultValue>
+    <defaultValue>16</defaultValue>
     <apply>
       <Operation Class="PatchOperationConditional">
         <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
@@ -275,7 +275,7 @@
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_FineMarketValue</key>
-    <defaultValue>19</defaultValue>
+    <defaultValue>24</defaultValue>
     <apply>
       <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackFineBase"]/statBases/MarketValue</xpath>
@@ -289,13 +289,46 @@
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_LavishMarketValue</key>
-    <defaultValue>38</defaultValue>
+    <defaultValue>36</defaultValue>
     <apply>
       <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackLavishBase"]/statBases/MarketValue</xpath>
         <value>
           <MarketValue>{ESM_LavishMarketValue}</MarketValue>
         </value>
+      </Operation>
+    </apply>
+  </Operation>
+
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>NullFault.ExtraSurvivalMeals</modId>
+    <key>ESM_SellPriceFactor</key>
+    <defaultValue>0.45</defaultValue>
+    <apply>
+      <Operation Class="PatchOperationSequence">
+        <operations>
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/SellPriceFactor</xpath>
+            <match Class="PatchOperationReplace">
+              <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/SellPriceFactor</xpath>
+              <value>
+                <SellPriceFactor>{ESM_SellPriceFactor}</SellPriceFactor>
+              </value>
+            </match>
+            <nomatch Class="PatchOperationAdd">
+              <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
+              <value>
+                <SellPriceFactor>{ESM_SellPriceFactor}</SellPriceFactor>
+              </value>
+            </nomatch>
+          </li>
+          <li Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackBase"]/statBases/SellPriceFactor</xpath>
+            <value>
+              <SellPriceFactor>{ESM_SellPriceFactor}</SellPriceFactor>
+            </value>
+          </li>
+        </operations>
       </Operation>
     </apply>
   </Operation>

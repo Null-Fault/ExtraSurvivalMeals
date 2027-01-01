@@ -2,7 +2,7 @@
 <Patch>
 
   <!--=================================== Patch Vanilla MealSurvivalPack -> Simple Packaged Survival Meal ==========================================-->
-  <!-- Note: Applies preservation balance standard (WorkToMake 600, MarketValue 14) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
+  <!-- Note: Applies progressive survival balance standard (WorkToMake 600, MarketValue 16, SellPriceFactor 0.45) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
@@ -41,13 +41,29 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
       <value>
-        <MarketValue>14</MarketValue>
+        <MarketValue>16</MarketValue>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
       <value>
-        <MarketValue>14</MarketValue>
+        <MarketValue>16</MarketValue>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/SellPriceFactor</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/SellPriceFactor</xpath>
+      <value>
+        <SellPriceFactor>0.45</SellPriceFactor>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
+      <value>
+        <SellPriceFactor>0.45</SellPriceFactor>
       </value>
     </nomatch>
   </Operation>

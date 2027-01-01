@@ -11,6 +11,7 @@
     <statBases>
       <DeteriorationRate>0.25</DeteriorationRate>
       <Mass>0.3</Mass>
+      <SellPriceFactor>0.45</SellPriceFactor>
     </statBases>
     <ingestible>
       <ingestEffect>EatVegetarian</ingestEffect>
@@ -21,7 +22,7 @@
 
   <ThingDef Name="ESM_MealSurvivalPackFineBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <statBases>
-      <MarketValue>19</MarketValue>
+      <MarketValue>24</MarketValue>
       <WorkToMake>900</WorkToMake>
       <Nutrition>0.9</Nutrition>
     </statBases>
@@ -35,8 +36,8 @@
   <ThingDef Name="ESM_MealSurvivalPackLavishBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <description>A masterpiece of the culinary arts, this packaged meal nourishes the body, mind, and soul. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
     <statBases>
-      <MarketValue>38</MarketValue>
-      <WorkToMake>1600</WorkToMake>
+      <MarketValue>36</MarketValue>
+      <WorkToMake>1350</WorkToMake>
       <Nutrition>1.0</Nutrition>
     </statBases>
     <ingestible>
