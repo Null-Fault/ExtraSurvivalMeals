@@ -12,40 +12,135 @@
     <li>Ludeon.RimWorld</li>
     <li>imranfish.xmlextensions</li>
   </loadAfter>
-  <description>A 100% XML-only RimWorld 1.7 mod that expands packaged survival meals across simple, fine, and lavish tiers, including vegetarian and carnivore variants for fine and lavish meals—matching native meal structure with vanilla-style preservation overhead so fresh colony meals remain worthwhile.
+  <description>A 100% XML-only RimWorld mod that expands packaged survival meals across [b]simple[/b], [b]fine[/b], and [b]lavish[/b] tiers, including [b]vegetarian[/b] and [b]carnivore[/b] variants for fine and lavish meals—matching native meal structure with vanilla-style preservation overhead so fresh colony meals remain worthwhile.
 
-Features:
-- 7 Packaged Survival Meals: Simple, fine, and lavish tiers, plus vegetarian and carnivore variants for fine and lavish (matching native RimWorld meals), with single (x1) and bulk (x4) recipes.
-- Vanilla-Style Preservation Overhead:
-  - +20% ingredient waste across every tier compared to perishable meals (matching vanilla's 0.50 → 0.60 preservation ratio).
-  - Progressive ×1.5 cooking work (600 / 900 / 1350), with no bulk work discount (2400 / 3600 / 5400, matching native perishable bulk meals so fresh colony meals remain far faster to cook).
-  - Cooking skill progression: 8 (Simple, matching vanilla), 9 (Fine), and 10 (Lavish, compatible with Biotech Fabricor mechanoids).
-  - Progressive ×1.5 Market Values (16 / 24 / 36) + 0.45 Sell Price Multiplier: Keeps trader buy prices and colony wealth realistic while capping effective sell value (7.2 / 10.8 / 16.2) strictly below every recipe's raw ingredients—eliminating crop, vegetarian lavish, and cheap-meat laundering exploits.
-  - Smart Food Optimality (-5 / -43 / -97): Offset against Fine (+5) and Lavish (+12) mood bonuses so colonists prefer eating fresh colony meals at home while still prioritizing higher-tier survival meals on caravans.
-- Vanilla &amp; Mod Integration:
-  - Patches vanilla MealSurvivalPack (CookMealSurvival / CookMealSurvivalBulk) into the simple packaged survival meal so existing saves, starting scenarios, traders, and quests integrate seamlessly.
-  - Dynamically injects all 12 new recipes into any vanilla or modded stove that supports CookMealSurvival (ElectricStove, FueledStove, and modded stoves).
-  - Adds occasional small stocks of fine and lavish survival meals to traders that carry MealSurvivalPack.
-- DLC-Ready:
-  - Ideology: Vegetarian and carnivore survival meals set noIngredientsFoodKind (NonMeat / Meat) on CompProperties_Ingredients, matching vanilla vegetarian and carnivore meals.
-  - Royalty: Fine and lavish survival meals satisfy noble title food requirements.
-  - Anomaly &amp; Biotech: Inherits CompProperties_MetalhorrorInfectible and Meat_Twisted filters cleanly; all recipes remain within Fabricor skill limits (≤ 10).
-- Optional XML Extensions Support: When XML Extensions (imranfish.xmlextensions, https://steamcommunity.com/sharedfiles/filedetails/?id=2574315206) is active, an in-game Mod Settings menu is loaded via LoadFolders.xml to toggle preservation overhead, smart food optimality, and trader stock, or adjust cooking skill requirements, market values, and sell price multiplier (no hard dependency if XML Extensions is not installed).
-- 100% XML-Only Visuals: Uses the vanilla survival meal sprite (Things/Item/Meal/SurvivalPack) with distinct XML color tints for both map graphics and UI icons—no custom textures or C# assemblies required.
-- Research Prerequisite: All survival meal recipes require the Packaged Survival Meal research project.
+[h1]Features[/h1]
+[list]
+[*][b]New Packaged Survival Meals[/b]: Simple, fine, and lavish tiers, plus vegetarian and carnivore variants for fine and lavish (matching native RimWorld meals), with single (x1) and bulk (x4) recipes.
+[*][b]Vanilla-Style Preservation Overhead[/b]:
+[list]
+[*][b]+20% ingredient waste[/b] across every tier compared to perishable meals (matching vanilla's 0.50 → 0.60 preservation ratio).
+[*][b]Progressive ×1.5 cooking work[/b] (600 / 900 / 1350), with [b]no bulk work discount[/b] (2400 / 3600 / 5400, matching native perishable bulk meals so fresh colony meals remain far faster to cook).
+[*][b]Cooking skill progression[/b]: [b]8[/b] (Simple, matching vanilla), [b]9[/b] (Fine), and [b]10[/b] (Lavish, compatible with Biotech Fabricor mechanoids).
+[*][b]Progressive ×1.5 Market Values (16 / 24 / 36) + 0.45 Sell Price Multiplier[/b]: Keeps trader buy prices and colony wealth realistic while capping effective sell value (7.2 / 10.8 / 16.2) strictly below every recipe's raw ingredients—eliminating crop, vegetarian lavish, and cheap-meat laundering exploits.
+[*][b]Smart Food Optimality (-5 / -43 / -97)[/b]: Offset against Fine (+5) and Lavish (+12) mood bonuses so colonists prefer eating fresh colony meals at home while still prioritizing higher-tier survival meals on caravans.
+[/list]
+[*][b]Vanilla and Mod Integration[/b]:
+[list]
+[*]Patches vanilla [i]MealSurvivalPack[/i] ([i]CookMealSurvival[/i] / [i]CookMealSurvivalBulk[/i]) into the simple packaged survival meal so existing saves, starting scenarios, traders, and quests integrate seamlessly.
+[*]Dynamically injects all new recipes into any vanilla or modded stove that supports [i]CookMealSurvival[/i] ([i]ElectricStove[/i], [i]FueledStove[/i], and modded stoves).
+[*]Adds occasional small stocks of fine and lavish survival meals to traders that carry [i]MealSurvivalPack[/i].
+[/list]
+[*][b]DLC-Ready[/b]:
+[list]
+[*][b]Ideology[/b]: Vegetarian and carnivore survival meals set [i]noIngredientsFoodKind[/i] ([i]NonMeat[/i] / [i]Meat[/i]) on [i]CompProperties_Ingredients[/i], matching vanilla vegetarian and carnivore meals.
+[*][b]Royalty[/b]: Fine and lavish survival meals satisfy noble title food requirements.
+[*][b]Anomaly and Biotech[/b]: Inherits [i]CompProperties_MetalhorrorInfectible[/i] and [i]Meat_Twisted[/i] filters cleanly; all recipes remain within Fabricor skill limits (≤ 10).
+[/list]
+[*][b]Optional XML Extensions Support[/b]: When [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2574315206]XML Extensions[/url] ([i]imranfish.xmlextensions[/i]) is active, an in-game Mod Settings menu is loaded via [i]LoadFolders.xml[/i] to toggle preservation overhead, smart food optimality, and trader stock, or adjust cooking skill requirements, market values, and sell price multiplier (no hard dependency if XML Extensions is not installed).
+[*][b]100% XML-Only Visuals[/b]: Uses the vanilla survival meal sprite ([i]Things/Item/Meal/SurvivalPack[/i]) with distinct XML color tints for both map graphics and UI icons—no custom textures or C# assemblies required.
+[*][b]Research Prerequisite[/b]: All survival meal recipes require the [b]Packaged Survival Meal[/b] research project.
+[/list]
+[hr][/hr]
+[h1]Meal Matrix[/h1]
+[h2]Tier Balance[/h2]
+[table]
+[tr]
+[th]Tier[/th]
+[th]Nutrition[/th]
+[th]Work (x1 / x4)[/th]
+[th]Skill[/th]
+[th]Mood[/th]
+[th]Market Value[/th]
+[th]Sell Factor[/th]
+[th]Optimality Offset[/th]
+[/tr]
+[tr]
+[td][b]Simple[/b][/td]
+[td]0.9[/td]
+[td]600 / 2400[/td]
+[td]8[/td]
+[td]0[/td]
+[td]16[/td]
+[td]0.45[/td]
+[td]-5[/td]
+[/tr]
+[tr]
+[td][b]Fine[/b][/td]
+[td]0.9[/td]
+[td]900 / 3600[/td]
+[td]9[/td]
+[td]+5[/td]
+[td]24[/td]
+[td]0.45[/td]
+[td]-43[/td]
+[/tr]
+[tr]
+[td][b]Lavish[/b][/td]
+[td]1.0[/td]
+[td]1350 / 5400[/td]
+[td]10[/td]
+[td]+12[/td]
+[td]36[/td]
+[td]0.45[/td]
+[td]-97[/td]
+[/tr]
+[/table]
 
-Meal Matrix:
-- Simple packaged survival meal (MealSurvivalPack, patched) | Simple | Nutrition: 0.9 | Work (x1 / x4): 600 / 2400 | Skill: 8 | Ingredients (x1 / x4): 0.60 / 2.40 raw food | Mood: 0 | Market Value: 16 | Sell Factor: 0.45 | Optimality Offset: -5 | Color Tint: Vanilla tan
-- Fine packaged survival meal (ESM_MealSurvivalPackFine) | Fine | Nutrition: 0.9 | Work (x1 / x4): 900 / 3600 | Skill: 9 | Ingredients (x1 / x4): 0.30+0.30 / 1.20+1.20 protein + plant | Mood: +5 | Market Value: 24 | Sell Factor: 0.45 | Optimality Offset: -43 | Color Tint: (175, 140, 210) warm taupe-brown
-- Vegetarian fine packaged survival meal (ESM_MealSurvivalPackFine_Veg) | Fine (Vegetarian) | Nutrition: 0.9 | Work (x1 / x4): 900 / 3600 | Skill: 9 | Ingredients (x1 / x4): 0.90 / 3.60 vegetarian ingredients | Mood: +5 | Market Value: 24 | Sell Factor: 0.45 | Optimality Offset: -43 | Color Tint: (120, 255, 55) bright lime green
-- Carnivore fine packaged survival meal (ESM_MealSurvivalPackFine_Meat) | Fine (Carnivore) | Nutrition: 0.9 | Work (x1 / x4): 900 / 3600 | Skill: 9 | Ingredients (x1 / x4): 0.90 / 3.60 meat | Mood: +5 | Market Value: 24 | Sell Factor: 0.45 | Optimality Offset: -43 | Color Tint: (255, 75, 35) bright scarlet red
-- Lavish packaged survival meal (ESM_MealSurvivalPackLavish) | Lavish | Nutrition: 1.0 | Work (x1 / x4): 1350 / 5400 | Skill: 10 | Ingredients (x1 / x4): 0.60+0.60 / 2.40+2.40 protein + plant | Mood: +12 | Market Value: 36 | Sell Factor: 0.45 | Optimality Offset: -97 | Color Tint: (255, 175, 10) vivid amber-gold
-- Vegetarian lavish packaged survival meal (ESM_MealSurvivalPackLavish_Veg) | Lavish (Vegetarian) | Nutrition: 1.0 | Work (x1 / x4): 1350 / 5400 | Skill: 10 | Ingredients (x1 / x4): 1.50 / 6.00 vegetarian ingredients | Mood: +12 | Market Value: 36 | Sell Factor: 0.45 | Optimality Offset: -97 | Color Tint: (20, 140, 75) deep forest green
-- Carnivore lavish packaged survival meal (ESM_MealSurvivalPackLavish_Meat) | Lavish (Carnivore) | Nutrition: 1.0 | Work (x1 / x4): 1350 / 5400 | Skill: 10 | Ingredients (x1 / x4): 1.50 / 6.00 meat | Mood: +12 | Market Value: 36 | Sell Factor: 0.45 | Optimality Offset: -97 | Color Tint: (150, 22, 10) deep crimson
+[h2]Meals and Recipes[/h2]
+[table]
+[tr]
+[th]Meal[/th]
+[th]DefName[/th]
+[th]Ingredients (x1 / x4)[/th]
+[th]Color Tint[/th]
+[/tr]
+[tr]
+[td][b]Simple packaged survival meal[/b][/td]
+[td][i]MealSurvivalPack[/i] (patched)[/td]
+[td]0.60 / 2.40 raw food[/td]
+[td]Vanilla tan[/td]
+[/tr]
+[tr]
+[td][b]Fine packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackFine[/i][/td]
+[td]0.30+0.30 / 1.20+1.20 protein + plant[/td]
+[td](175, 140, 210) warm taupe-brown[/td]
+[/tr]
+[tr]
+[td][b]Vegetarian fine packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackFine_Veg[/i][/td]
+[td]0.90 / 3.60 vegetarian ingredients[/td]
+[td](120, 255, 55) bright lime green[/td]
+[/tr]
+[tr]
+[td][b]Carnivore fine packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackFine_Meat[/i][/td]
+[td]0.90 / 3.60 meat[/td]
+[td](255, 75, 35) bright scarlet red[/td]
+[/tr]
+[tr]
+[td][b]Lavish packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackLavish[/i][/td]
+[td]0.60+0.60 / 2.40+2.40 protein + plant[/td]
+[td](255, 175, 10) vivid amber-gold[/td]
+[/tr]
+[tr]
+[td][b]Vegetarian lavish packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackLavish_Veg[/i][/td]
+[td]1.50 / 6.00 vegetarian ingredients[/td]
+[td](20, 140, 75) deep forest green[/td]
+[/tr]
+[tr]
+[td][b]Carnivore lavish packaged survival meal[/b][/td]
+[td][i]ESM_MealSurvivalPackLavish_Meat[/i][/td]
+[td]1.50 / 6.00 meat[/td]
+[td](150, 22, 10) deep crimson[/td]
+[/tr]
+[/table]
+[hr][/hr]
+GitHub: [url=https://github.com/Null-Fault/ExtraSurvivalMeals]Null-Fault/ExtraSurvivalMeals[/url]
 
-Source &amp; Documentation:
-GitHub: https://github.com/Null-Fault/ExtraSurvivalMeals
-
-License:
-Licensed under the MIT License.</description>
+[h1]License[/h1]
+Licensed under the [url=https://github.com/Null-Fault/ExtraSurvivalMeals/blob/main/LICENSE]MIT License[/url].</description>
 </ModMetaData>
