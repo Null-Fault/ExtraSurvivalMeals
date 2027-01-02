@@ -2,7 +2,7 @@
 <Patch>
 
   <!--=================================== Patch Vanilla MealSurvivalPack -> Simple Packaged Survival Meal ==========================================-->
-  <!-- Note: Applies progressive survival balance standard (WorkToMake 600, MarketValue 16, SellPriceFactor 0.45) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
+  <!-- Note: Applies vanilla-aligned survival balance standard (WorkToMake 450, MarketValue 18, SellPriceFactor 0.65) while preserving preferability (MealSimple) and optimalityOffsetHumanlikes (-5). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/label</xpath>
@@ -41,13 +41,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
       <value>
-        <MarketValue>16</MarketValue>
+        <MarketValue>18</MarketValue>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
       <value>
-        <MarketValue>16</MarketValue>
+        <MarketValue>18</MarketValue>
       </value>
     </nomatch>
   </Operation>
@@ -57,13 +57,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/SellPriceFactor</xpath>
       <value>
-        <SellPriceFactor>0.45</SellPriceFactor>
+        <SellPriceFactor>0.65</SellPriceFactor>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
       <value>
-        <SellPriceFactor>0.45</SellPriceFactor>
+        <SellPriceFactor>0.65</SellPriceFactor>
       </value>
     </nomatch>
   </Operation>
@@ -73,19 +73,19 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/WorkToMake</xpath>
       <value>
-        <WorkToMake>600</WorkToMake>
+        <WorkToMake>450</WorkToMake>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases</xpath>
       <value>
-        <WorkToMake>600</WorkToMake>
+        <WorkToMake>450</WorkToMake>
       </value>
     </nomatch>
   </Operation>
 
   <!--=================================== Patch Vanilla CookMealSurvival -> Simple Packaged Survival Meal x1 ==========================================-->
-  <!-- Note: Preserves vanilla Cooking 8 skill requirement; uses MealSurvivalPack WorkToMake (600). -->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement; uses MealSurvivalPack WorkToMake (450). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/label</xpath>
@@ -186,7 +186,7 @@
   </Operation>
 
   <!--=================================== Patch Vanilla CookMealSurvivalBulk -> Simple Packaged Survival Meal x4 ==========================================-->
-  <!-- Note: Preserves vanilla Cooking 8 skill requirement; sets workAmount to 2400 (0% bulk work discount, matching perishable bulk meals). -->
+  <!-- Note: Preserves vanilla Cooking 8 skill requirement; sets workAmount to 1800 (0% bulk work discount, matching perishable bulk meals). -->
 
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/label</xpath>
@@ -275,13 +275,13 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/workAmount</xpath>
       <value>
-        <workAmount>2400</workAmount>
+        <workAmount>1800</workAmount>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
       <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
       <value>
-        <workAmount>2400</workAmount>
+        <workAmount>1800</workAmount>
       </value>
     </nomatch>
   </Operation>
@@ -334,12 +334,26 @@
       <value>
         <li Class="StockGenerator_SingleDef">
           <thingDef>ESM_MealSurvivalPackFine</thingDef>
-          <countRange>-4~12</countRange>
+          <countRange>-3~5</countRange>
         </li>
         <li Class="StockGenerator_SingleDef">
           <thingDef>ESM_MealSurvivalPackLavish</thingDef>
-          <countRange>-8~6</countRange>
+          <countRange>-5~3</countRange>
         </li>
+      </value>
+    </match>
+  </Operation>
+
+  <!--=================================== Exclude Lavish Survival Meals from Nutrition-Consuming Buildings (Biosculpter Pod, Growth Vat, etc.) ==========================================-->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef/building/defaultStorageSettings/filter/disallowedThingDefs[li="MealLavish"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef/building/defaultStorageSettings/filter/disallowedThingDefs[li="MealLavish"]</xpath>
+      <value>
+        <li>ESM_MealSurvivalPackLavish</li>
+        <li>ESM_MealSurvivalPackLavish_Veg</li>
+        <li>ESM_MealSurvivalPackLavish_Meat</li>
       </value>
     </match>
   </Operation>

@@ -11,7 +11,7 @@
     <statBases>
       <DeteriorationRate>0.25</DeteriorationRate>
       <Mass>0.3</Mass>
-      <SellPriceFactor>0.45</SellPriceFactor>
+      <SellPriceFactor>0.65</SellPriceFactor>
     </statBases>
     <ingestible>
       <ingestEffect>EatVegetarian</ingestEffect>
@@ -23,7 +23,7 @@
   <ThingDef Name="ESM_MealSurvivalPackFineBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <statBases>
       <MarketValue>24</MarketValue>
-      <WorkToMake>900</WorkToMake>
+      <WorkToMake>675</WorkToMake>
       <Nutrition>0.9</Nutrition>
     </statBases>
     <ingestible>
@@ -36,8 +36,8 @@
   <ThingDef Name="ESM_MealSurvivalPackLavishBase" ParentName="ESM_MealSurvivalPackBase" Abstract="True">
     <description>A masterpiece of the culinary arts, this packaged meal nourishes the body, mind, and soul. While it never rots, it can still deteriorate if left outside. Great for traveling.</description>
     <statBases>
-      <MarketValue>36</MarketValue>
-      <WorkToMake>1350</WorkToMake>
+      <MarketValue>48</MarketValue>
+      <WorkToMake>1200</WorkToMake>
       <Nutrition>1.0</Nutrition>
     </statBases>
     <ingestible>
@@ -74,6 +74,7 @@
       <color>(120, 255, 55)</color>
     </graphicData>
     <uiIconColor>(120, 255, 55)</uiIconColor>
+    <tradeability>Sellable</tradeability>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>NonMeat</noIngredientsFoodKind>
@@ -89,6 +90,7 @@
       <color>(255, 75, 35)</color>
     </graphicData>
     <uiIconColor>(255, 75, 35)</uiIconColor>
+    <tradeability>Sellable</tradeability>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>Meat</noIngredientsFoodKind>
@@ -119,6 +121,7 @@
       <color>(20, 140, 75)</color>
     </graphicData>
     <uiIconColor>(20, 140, 75)</uiIconColor>
+    <tradeability>Sellable</tradeability>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>NonMeat</noIngredientsFoodKind>
@@ -133,6 +136,7 @@
       <color>(150, 22, 10)</color>
     </graphicData>
     <uiIconColor>(150, 22, 10)</uiIconColor>
+    <tradeability>Sellable</tradeability>
     <comps>
       <li Class="CompProperties_Ingredients">
         <noIngredientsFoodKind>Meat</noIngredientsFoodKind>

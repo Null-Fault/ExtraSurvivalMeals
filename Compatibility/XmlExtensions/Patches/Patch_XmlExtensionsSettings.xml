@@ -145,30 +145,57 @@
     </caseFalse>
   </Operation>
 
-  <!--=================================== Smart Food Optimality Toggle ==========================================-->
+  <!--=================================== Food Optimality Sliders ==========================================-->
 
-  <Operation Class="XmlExtensions.OptionalPatch">
+  <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
-    <key>ESM_SmartOptimality</key>
-    <defaultValue>true</defaultValue>
-    <caseFalse>
-      <Operation Class="PatchOperationSequence">
-        <operations>
-          <li Class="PatchOperationReplace">
-            <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackFineBase"]/ingestible/optimalityOffsetHumanlikes</xpath>
-            <value>
-              <optimalityOffsetHumanlikes>-5</optimalityOffsetHumanlikes>
-            </value>
-          </li>
-          <li Class="PatchOperationReplace">
-            <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackLavishBase"]/ingestible/optimalityOffsetHumanlikes</xpath>
-            <value>
-              <optimalityOffsetHumanlikes>-5</optimalityOffsetHumanlikes>
-            </value>
-          </li>
-        </operations>
+    <key>ESM_SimpleOptimality</key>
+    <defaultValue>-5</defaultValue>
+    <apply>
+      <Operation Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/ingestible/optimalityOffsetHumanlikes</xpath>
+        <match Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/ingestible/optimalityOffsetHumanlikes</xpath>
+          <value>
+            <optimalityOffsetHumanlikes>{ESM_SimpleOptimality}</optimalityOffsetHumanlikes>
+          </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/ingestible</xpath>
+          <value>
+            <optimalityOffsetHumanlikes>{ESM_SimpleOptimality}</optimalityOffsetHumanlikes>
+          </value>
+        </nomatch>
       </Operation>
-    </caseFalse>
+    </apply>
+  </Operation>
+
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>NullFault.ExtraSurvivalMeals</modId>
+    <key>ESM_FineOptimality</key>
+    <defaultValue>-43</defaultValue>
+    <apply>
+      <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackFineBase"]/ingestible/optimalityOffsetHumanlikes</xpath>
+        <value>
+          <optimalityOffsetHumanlikes>{ESM_FineOptimality}</optimalityOffsetHumanlikes>
+        </value>
+      </Operation>
+    </apply>
+  </Operation>
+
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>NullFault.ExtraSurvivalMeals</modId>
+    <key>ESM_LavishOptimality</key>
+    <defaultValue>-97</defaultValue>
+    <apply>
+      <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackLavishBase"]/ingestible/optimalityOffsetHumanlikes</xpath>
+        <value>
+          <optimalityOffsetHumanlikes>{ESM_LavishOptimality}</optimalityOffsetHumanlikes>
+        </value>
+      </Operation>
+    </apply>
   </Operation>
 
   <!--=================================== Cooking Skill Sliders ==========================================-->
@@ -188,13 +215,22 @@
                 <Cooking>{ESM_SimpleCookingSkill}</Cooking>
               </value>
             </match>
-            <nomatch Class="PatchOperationAdd">
-              <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
-              <value>
-                <skillRequirements>
+            <nomatch Class="PatchOperationConditional">
+              <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/skillRequirements</xpath>
+              <match Class="PatchOperationAdd">
+                <xpath>Defs/RecipeDef[defName="CookMealSurvival"]/skillRequirements</xpath>
+                <value>
                   <Cooking>{ESM_SimpleCookingSkill}</Cooking>
-                </skillRequirements>
-              </value>
+                </value>
+              </match>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/RecipeDef[defName="CookMealSurvival"]</xpath>
+                <value>
+                  <skillRequirements>
+                    <Cooking>{ESM_SimpleCookingSkill}</Cooking>
+                  </skillRequirements>
+                </value>
+              </nomatch>
             </nomatch>
           </li>
           <li Class="PatchOperationConditional">
@@ -205,13 +241,22 @@
                 <Cooking>{ESM_SimpleCookingSkill}</Cooking>
               </value>
             </match>
-            <nomatch Class="PatchOperationAdd">
-              <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
-              <value>
-                <skillRequirements>
+            <nomatch Class="PatchOperationConditional">
+              <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/skillRequirements</xpath>
+              <match Class="PatchOperationAdd">
+                <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]/skillRequirements</xpath>
+                <value>
                   <Cooking>{ESM_SimpleCookingSkill}</Cooking>
-                </skillRequirements>
-              </value>
+                </value>
+              </match>
+              <nomatch Class="PatchOperationAdd">
+                <xpath>Defs/RecipeDef[defName="CookMealSurvivalBulk"]</xpath>
+                <value>
+                  <skillRequirements>
+                    <Cooking>{ESM_SimpleCookingSkill}</Cooking>
+                  </skillRequirements>
+                </value>
+              </nomatch>
             </nomatch>
           </li>
         </operations>
@@ -252,7 +297,7 @@
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_SimpleMarketValue</key>
-    <defaultValue>16</defaultValue>
+    <defaultValue>18</defaultValue>
     <apply>
       <Operation Class="PatchOperationConditional">
         <xpath>Defs/ThingDef[defName="MealSurvivalPack"]/statBases/MarketValue</xpath>
@@ -289,7 +334,7 @@
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_LavishMarketValue</key>
-    <defaultValue>36</defaultValue>
+    <defaultValue>48</defaultValue>
     <apply>
       <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[@Name="ESM_MealSurvivalPackLavishBase"]/statBases/MarketValue</xpath>
@@ -303,7 +348,7 @@
   <Operation Class="XmlExtensions.UseSetting">
     <modId>NullFault.ExtraSurvivalMeals</modId>
     <key>ESM_SellPriceFactor</key>
-    <defaultValue>0.45</defaultValue>
+    <defaultValue>0.65</defaultValue>
     <apply>
       <Operation Class="PatchOperationSequence">
         <operations>
@@ -353,6 +398,36 @@
             <match Class="PatchOperationRemove">
               <xpath>Defs/TraderKindDef/stockGenerators/li[thingDef="ESM_MealSurvivalPackLavish"]</xpath>
             </match>
+          </li>
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackFine"]/tradeability</xpath>
+            <match Class="PatchOperationReplace">
+              <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackFine"]/tradeability</xpath>
+              <value>
+                <tradeability>Sellable</tradeability>
+              </value>
+            </match>
+            <nomatch Class="PatchOperationAdd">
+              <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackFine"]</xpath>
+              <value>
+                <tradeability>Sellable</tradeability>
+              </value>
+            </nomatch>
+          </li>
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackLavish"]/tradeability</xpath>
+            <match Class="PatchOperationReplace">
+              <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackLavish"]/tradeability</xpath>
+              <value>
+                <tradeability>Sellable</tradeability>
+              </value>
+            </match>
+            <nomatch Class="PatchOperationAdd">
+              <xpath>Defs/ThingDef[defName="ESM_MealSurvivalPackLavish"]</xpath>
+              <value>
+                <tradeability>Sellable</tradeability>
+              </value>
+            </nomatch>
           </li>
         </operations>
       </Operation>

@@ -8,7 +8,7 @@
     <settings>
 
       <li Class="XmlExtensions.Setting.Text">
-        <text>Configure balance, skill requirements, market values, and trader integration for Extra Survival Meals. Restart RimWorld for changes to take effect.</text>
+        <text>Configure balance, food optimality, skill requirements, market values, and trader integration for Extra Survival Meals. Restart RimWorld for changes to take effect.</text>
       </li>
 
       <li Class="XmlExtensions.Setting.GapLine" />
@@ -21,14 +21,43 @@
         <key>ESM_PreservationOverhead</key>
         <defaultValue>true</defaultValue>
         <label>Use vanilla-style preservation overhead</label>
-        <tooltip>When enabled, survival meals require +20% ingredients and progressive preservation cooking work (600 / 900 / 1350, with no bulk work discount) compared to perishable meals. Disable for 1:1 perishable meal ingredient and work parity.</tooltip>
+        <tooltip>When enabled, survival meals require +20% ingredients and uniform 1.5x preservation cooking work (450 / 675 / 1200, with no bulk work discount) compared to perishable meals. Disable for 1:1 perishable meal ingredient and work parity.</tooltip>
       </li>
 
-      <li Class="XmlExtensions.Setting.Checkbox">
-        <key>ESM_SmartOptimality</key>
-        <defaultValue>true</defaultValue>
-        <label>Prefer fresh colony meals over survival meals</label>
-        <tooltip>When enabled, Fine (-43) and Lavish (-97) survival meals offset their mood bonus in food optimality so colonists eat fresh meals at home before raiding survival stockpiles. Disable to use vanilla's flat -5 optimality offset.</tooltip>
+      <li Class="XmlExtensions.Setting.GapLine" />
+
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Food Optimality Offsets</text>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_SimpleOptimality</key>
+        <defaultValue>-5</defaultValue>
+        <label>Simple survival meal optimality offset: {key}</label>
+        <tooltip>Humanlike food optimality offset for simple packaged survival meals (vanilla default: -5). Lower values make colonists prefer fresh meals (+16) and pemmican (+6) before eating survival meals.</tooltip>
+        <min>-150</min>
+        <max>50</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_FineOptimality</key>
+        <defaultValue>-43</defaultValue>
+        <label>Fine survival meal optimality offset: {key}</label>
+        <tooltip>Humanlike food optimality offset for fine packaged survival meals (default: -43). RimWorld adds +8 optimality per positive mood point (+40 at +5 mood), so -43 yields -3 effective optimality—staying below fresh meals while beating simple survival meals (-5) on caravans.</tooltip>
+        <min>-150</min>
+        <max>50</max>
+        <decimals>0</decimals>
+      </li>
+
+      <li Class="XmlExtensions.Setting.Slider">
+        <key>ESM_LavishOptimality</key>
+        <defaultValue>-97</defaultValue>
+        <label>Lavish survival meal optimality offset: {key}</label>
+        <tooltip>Humanlike food optimality offset for lavish packaged survival meals (default: -97). RimWorld adds +8 optimality per positive mood point (+96 at +12 mood), so -97 yields -1 effective optimality—staying below fresh meals while beating fine (-3) and simple (-5) survival meals on caravans.</tooltip>
+        <min>-150</min>
+        <max>50</max>
+        <decimals>0</decimals>
       </li>
 
       <li Class="XmlExtensions.Setting.GapLine" />
@@ -75,9 +104,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_SimpleMarketValue</key>
-        <defaultValue>16</defaultValue>
+        <defaultValue>18</defaultValue>
         <label>Simple survival meal market value: {key}</label>
-        <tooltip>Base silver value of simple packaged survival meals (default: 16; 1.5x progressive tier scaling).</tooltip>
+        <tooltip>Base silver value of simple packaged survival meals (default: 18; 1.2x over vanilla simple meal).</tooltip>
         <min>10</min>
         <max>60</max>
         <decimals>0</decimals>
@@ -87,7 +116,7 @@
         <key>ESM_FineMarketValue</key>
         <defaultValue>24</defaultValue>
         <label>Fine survival meal market value: {key}</label>
-        <tooltip>Base silver value of fine packaged survival meals (default: 24; 1.5x progressive tier scaling).</tooltip>
+        <tooltip>Base silver value of fine packaged survival meals (default: 24; 1.2x over vanilla fine meal, matching vanilla survival meal).</tooltip>
         <min>15</min>
         <max>80</max>
         <decimals>0</decimals>
@@ -95,9 +124,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_LavishMarketValue</key>
-        <defaultValue>36</defaultValue>
+        <defaultValue>48</defaultValue>
         <label>Lavish survival meal market value: {key}</label>
-        <tooltip>Base silver value of lavish packaged survival meals (default: 36; 1.5x progressive tier scaling).</tooltip>
+        <tooltip>Base silver value of lavish packaged survival meals (default: 48; 1.2x over vanilla lavish meal).</tooltip>
         <min>25</min>
         <max>120</max>
         <decimals>0</decimals>
@@ -105,9 +134,9 @@
 
       <li Class="XmlExtensions.Setting.Slider">
         <key>ESM_SellPriceFactor</key>
-        <defaultValue>0.45</defaultValue>
+        <defaultValue>0.65</defaultValue>
         <label>Survival meal sell price multiplier: {key}</label>
-        <tooltip>Multiplier applied to market value when selling survival meals to traders (default: 0.45). Keeps trader buy prices realistic while preventing profitable meal farming or cheap-meat laundering.</tooltip>
+        <tooltip>Multiplier applied to market value when selling survival meals to traders (default: 0.65). Keeps trader buy prices realistic while capping sell values below normal crops, fine ingredients, and vegetarian lavish recipes.</tooltip>
         <min>0.1</min>
         <max>1.0</max>
         <decimals>2</decimals>
@@ -123,7 +152,7 @@
         <key>ESM_TraderStock</key>
         <defaultValue>true</defaultValue>
         <label>Add Fine and Lavish survival meals to traders</label>
-        <tooltip>When enabled, traders that carry packaged survival meals occasionally stock small quantities of Fine and Lavish survival meals.</tooltip>
+        <tooltip>When enabled, traders that carry packaged survival meals (such as Outlander visitors) occasionally stock Fine (-3~5) and Lavish (-5~3) survival meals, and settlements/orbital traders can stock mixed Fine and Lavish survival meals via the FoodMeals category. When disabled, Fine and Lavish survival meals are removed from visitor stocks and set to Sellable-only so no trader sells them (you can still sell yours).</tooltip>
       </li>
 
       <li Class="XmlExtensions.Setting.GapLine" />
